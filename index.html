@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#a8c8e8" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>Gabriel & Évellin → Barcelona ✈️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ── Variables ── */
+    :root {
+      --marrom:        #c4a882;
+      --marrom-escuro: #8b6f4e;
+      --marrom-suave:  #e8d8c4;
+      --azul-bebe:     #a8c8e8;
+      --azul-claro:    #d4eaf7;
+      --azul-profundo: #6aafd6;
+      --creme:         #faf6f1;
+      --creme-escuro:  #f0e8dc;
+      --texto:         #5a3e2b;
+      --texto-suave:   #8b7355;
+    }
+
+    /* ── Reset & Base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Lato', sans-serif;
+      background: var(--creme);
+      color: var(--texto);
+      overflow-x: hidden;
+    }
+
+    /* ── Fade-in on scroll ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ══════════════════════════════════════
+       HERO
+    ══════════════════════════════════════ */
+    #hero {
+      min-height: 100svh;
+      background: linear-gradient(160deg, #2c3e50 0%, #3d5a73 45%, #4a7a9b 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      padding: 2rem 1.5rem;
+      text-align: center;
+    }
+
+    /* Stars */
+    .stars { position: absolute; inset: 0; pointer-events: none; }
+    .star {
+      position: absolute;
+      border-radius: 50%;
+      background: white;
+      animation: twinkle var(--dur, 3s) infinite ease-in-out;
+      animation-delay: var(--delay, 0s);
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.2; transform: scale(1); }
+      50%       { opacity: 1;   transform: scale(1.4); }
+    }
+
+    /* Paper texture overlay */
+    #hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      opacity: 0.3;
+    }
+
+    .hero-tag {
+      font-family: 'Lato', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--azul-bebe);
+      margin-bottom: 1rem;
+      opacity: 0.85;
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.4rem, 8vw, 4rem);
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.15;
+      margin-bottom: 0.5rem;
+    }
+    .hero-title span { color: var(--marrom-suave); }
+
+    .hero-amp {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.2em;
+      color: var(--azul-bebe);
+    }
+
+    .hero-route {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      margin: 1.4rem 0 0.6rem;
+      font-size: 1rem;
+      font-weight: 300;
+      color: var(--azul-claro);
+      letter-spacing: 0.05em;
+    }
+    .hero-route .city { font-weight: 700; color: #fff; }
+    .hero-plane-icon {
+      font-size: 1.4rem;
+      animation: planeFly 2.5s ease-in-out infinite;
+    }
+    @keyframes planeFly {
+      0%, 100% { transform: translateX(0) translateY(0); }
+      50%       { transform: translateX(4px) translateY(-3px); }
+    }
+
+    .hero-date {
+      margin-top: 0.4rem;
+      font-size: 0.85rem;
+      color: var(--marrom-suave);
+      letter-spacing: 0.1em;
+    }
+
+    /* Scroll indicator */
+    .scroll-hint {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.3rem;
+      color: rgba(255,255,255,0.5);
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      animation: bounce 2s infinite;
+    }
+    .scroll-hint svg { width: 20px; height: 20px; }
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50%       { transform: translateX(-50%) translateY(6px); }
+    }
+
+    /* ══════════════════════════════════════
+       COUNTDOWN
+    ══════════════════════════════════════ */
+    #countdown {
+      padding: 4rem 1.5rem;
+      background: var(--creme);
+      text-align: center;
+      position: relative;
+    }
+    #countdown::before {
+      content: '';
+      display: block;
+      width: 60px;
+      height: 3px;
+      background: var(--marrom);
+      margin: 0 auto 2rem;
+      border-radius: 2px;
+    }
+
+    .section-label {
+      font-family: 'Lato', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--marrom-escuro);
+      opacity: 0.7;
+      margin-bottom: 0.6rem;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.6rem, 5vw, 2.4rem);
+      color: var(--texto);
+      margin-bottom: 0.5rem;
+    }
+
+    .section-sub {
+      font-size: 0.9rem;
+      color: var(--texto-suave);
+      margin-bottom: 2.5rem;
+      font-style: italic;
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.75rem;
+      max-width: 480px;
+      margin: 0 auto 2rem;
+    }
+
+    .count-card {
+      background: linear-gradient(135deg, var(--azul-claro), #e8f4fc);
+      border: 2px solid var(--azul-bebe);
+      border-radius: 16px;
+      padding: 1rem 0.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .count-card::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--marrom);
+      border-radius: 16px 16px 0 0;
+    }
+
+    .count-num {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 7vw, 2.8rem);
+      font-weight: 700;
+      color: var(--marrom-escuro);
+      line-height: 1;
+      display: block;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .count-num.flip {
+      transform: scale(0.85);
+      opacity: 0.4;
+    }
+
+    .count-label {
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--azul-profundo);
+      margin-top: 0.4rem;
+      display: block;
+    }
+
+    .departure-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--marrom-suave);
+      border-radius: 50px;
+      padding: 0.5rem 1.2rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--marrom-escuro);
+      margin-top: 0.5rem;
+    }
+
+    /* ══════════════════════════════════════
+       ROUTE MAP
+    ══════════════════════════════════════ */
+    #route {
+      padding: 4rem 1rem;
+      background: linear-gradient(180deg, var(--creme-escuro) 0%, var(--creme) 100%);
+      text-align: center;
+    }
+
+    .map-wrapper {
+      width: 100%;
+      max-width: 520px;
+      margin: 2rem auto 0;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 8px 40px rgba(106, 175, 214, 0.25), 0 2px 8px rgba(0,0,0,0.08);
+      border: 2px solid var(--azul-bebe);
+    }
+
+    #route-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .city-dot { filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3)); }
+
+    /* Dashed path animation */
+    .route-path {
+      stroke-dasharray: 800;
+      stroke-dashoffset: 800;
+      transition: stroke-dashoffset 3s ease-in-out;
+    }
+    .route-path.animated { stroke-dashoffset: 0; }
+
+    /* Plane along path */
+    #plane-motion {
+      opacity: 0;
+      transition: opacity 0.5s ease 1s;
+    }
+    #plane-motion.animated { opacity: 1; }
+
+    .city-labels {
+      display: flex;
+      justify-content: space-between;
+      max-width: 520px;
+      margin: 1rem auto 0;
+      padding: 0 0.5rem;
+    }
+    .city-label {
+      text-align: center;
+      flex: 1;
+    }
+    .city-label .name {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--texto);
+    }
+    .city-label .country {
+      font-size: 0.7rem;
+      color: var(--texto-suave);
+      letter-spacing: 0.08em;
+    }
+
+    /* ══════════════════════════════════════
+       GALLERY
+    ══════════════════════════════════════ */
+    #gallery {
+      padding: 4rem 1rem;
+      background: var(--creme);
+      text-align: center;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+      max-width: 520px;
+      margin: 2rem auto 0;
+    }
+
+    .gallery-grid .photo-featured {
+      grid-column: 1 / -1;
+    }
+
+    .photo-card {
+      border-radius: 14px;
+      overflow: hidden;
+      cursor: pointer;
+      position: relative;
+      aspect-ratio: 1;
+      box-shadow: 0 4px 16px rgba(139, 111, 78, 0.15);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      border: 2px solid transparent;
+    }
+    .photo-card:active {
+      transform: scale(0.97);
+    }
+    .photo-featured.photo-card {
+      aspect-ratio: 16/9;
+    }
+
+    .photo-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+    .photo-card:hover img { transform: scale(1.06); }
+    .photo-card:hover {
+      border-color: var(--azul-bebe);
+      box-shadow: 0 8px 28px rgba(106, 175, 214, 0.3);
+    }
+
+    /* Lightbox */
+    #lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(30, 20, 10, 0.92);
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      backdrop-filter: blur(6px);
+    }
+    #lightbox.open { display: flex; }
+
+    #lightbox-img {
+      max-width: 100%;
+      max-height: 90svh;
+      border-radius: 16px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+      object-fit: contain;
+    }
+
+    #lightbox-close {
+      position: absolute;
+      top: 1.2rem;
+      right: 1.2rem;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 2px solid rgba(255,255,255,0.4);
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s;
+    }
+    #lightbox-close:hover { background: rgba(255,255,255,0.25); }
+
+    #lightbox-nav {
+      position: absolute;
+      bottom: 1.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 0.6rem;
+    }
+    .lb-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.35);
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .lb-dot.active { background: #fff; transform: scale(1.3); }
+
+    #lightbox-prev, #lightbox-next {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      border: 2px solid rgba(255,255,255,0.35);
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s;
+    }
+    #lightbox-prev { left: 0.8rem; }
+    #lightbox-next { right: 0.8rem; }
+    #lightbox-prev:hover, #lightbox-next:hover { background: rgba(255,255,255,0.25); }
+
+    /* ══════════════════════════════════════
+       FOOTER
+    ══════════════════════════════════════ */
+    footer {
+      padding: 3rem 1.5rem;
+      background: linear-gradient(160deg, #2c3e50, #3d5a73);
+      text-align: center;
+      color: rgba(255,255,255,0.7);
+    }
+
+    .footer-heart {
+      font-size: 2rem;
+      animation: heartbeat 1.4s ease-in-out infinite;
+      display: block;
+      margin-bottom: 1rem;
+    }
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      14%       { transform: scale(1.25); }
+      28%       { transform: scale(1); }
+      42%       { transform: scale(1.15); }
+      70%       { transform: scale(1); }
+    }
+
+    .footer-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      color: #fff;
+      margin-bottom: 0.5rem;
+    }
+
+    .footer-sub {
+      font-size: 0.82rem;
+      letter-spacing: 0.05em;
+      color: var(--azul-bebe);
+      margin-bottom: 1.5rem;
+    }
+
+    .footer-divider {
+      width: 40px;
+      height: 2px;
+      background: var(--marrom);
+      margin: 1.5rem auto;
+      border-radius: 2px;
+    }
+
+    .footer-note {
+      font-size: 0.72rem;
+      opacity: 0.4;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    /* ── Responsive tweaks ── */
+    @media (max-width: 360px) {
+      .countdown-grid { gap: 0.5rem; }
+      .count-card { padding: 0.75rem 0.25rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ══ HERO ══ -->
+  <section id="hero">
+    <div class="stars" id="stars-container"></div>
+
+    <p class="hero-tag">Uma nova vida começa em</p>
+
+    <h1 class="hero-title">
+      Gabriel <span class="hero-amp">&</span> Évellin
+    </h1>
+
+    <div class="hero-route">
+      <span class="city">Porto Alegre</span>
+      <span class="hero-plane-icon">✈️</span>
+      <span class="city">Barcelona</span>
+    </div>
+
+    <p class="hero-date">24 de Maio de 2027</p>
+
+    <div class="scroll-hint">
+      <span>rolar</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <polyline points="6 9 12 15 18 9"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ══ COUNTDOWN ══ -->
+  <section id="countdown">
+    <div class="reveal">
+      <p class="section-label">Contagem regressiva</p>
+      <h2 class="section-title">Faltam apenas...</h2>
+      <p class="section-sub">para começarmos nossa nova vida</p>
+
+      <div class="countdown-grid">
+        <div class="count-card">
+          <span class="count-num" id="cd-days">000</span>
+          <span class="count-label">Dias</span>
+        </div>
+        <div class="count-card">
+          <span class="count-num" id="cd-hours">00</span>
+          <span class="count-label">Horas</span>
+        </div>
+        <div class="count-card">
+          <span class="count-num" id="cd-mins">00</span>
+          <span class="count-label">Minutos</span>
+        </div>
+        <div class="count-card">
+          <span class="count-num" id="cd-secs">00</span>
+          <span class="count-label">Segundos</span>
+        </div>
+      </div>
+
+      <div class="departure-badge">
+        ✈️ &nbsp;Partida: 24 de Maio de 2027
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ ROUTE MAP ══ -->
+  <section id="route">
+    <div class="reveal">
+      <p class="section-label">Nossa rota</p>
+      <h2 class="section-title">Porto Alegre → Barcelona</h2>
+      <p class="section-sub">atravessando o Atlântico de mãos dadas</p>
+
+      <div class="map-wrapper">
+        <!-- SVG Map: simplified Atlantic with route -->
+        <svg id="route-svg" viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="oceanGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%"   stop-color="#c8dff0"/>
+              <stop offset="100%" stop-color="#a8c8e8"/>
+            </linearGradient>
+            <linearGradient id="landGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%"   stop-color="#d4c4a8"/>
+              <stop offset="100%" stop-color="#c4b090"/>
+            </linearGradient>
+            <filter id="glow">
+              <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+              <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+
+          <!-- Ocean background -->
+          <rect width="560" height="320" fill="url(#oceanGrad)"/>
+
+          <!-- Wave lines (decorative) -->
+          <g opacity="0.15" stroke="#fff" stroke-width="1" fill="none">
+            <path d="M0,80 Q140,70 280,80 Q420,90 560,80"/>
+            <path d="M0,130 Q140,120 280,130 Q420,140 560,130"/>
+            <path d="M0,180 Q140,170 280,180 Q420,190 560,180"/>
+            <path d="M0,230 Q140,220 280,230 Q420,240 560,230"/>
+          </g>
+
+          <!-- South America (simplified) -->
+          <path d="
+            M 80,10
+            L 100,10 L 120,18 L 130,30 L 125,50
+            L 135,70 L 140,90 L 135,120
+            L 145,145 L 150,170 L 145,200
+            L 130,230 L 110,255 L 90,270
+            L 70,280 L 55,270 L 45,250
+            L 40,225 L 50,200 L 55,175
+            L 50,150 L 45,120 L 55,95
+            L 60,70 L 55,45 L 60,20 Z
+          " fill="url(#landGrad)" opacity="0.9" stroke="#b8a080" stroke-width="1"/>
+
+          <!-- Brazil label -->
+          <text x="78" y="155" font-size="8" fill="#7a5f3a" font-family="Lato,sans-serif" opacity="0.7" text-anchor="middle">Brasil</text>
+
+          <!-- Europe / Iberian Peninsula (simplified) -->
+          <path d="
+            M 410,20
+            L 445,18 L 470,22 L 490,35
+            L 500,55 L 495,75 L 480,90
+            L 460,100 L 440,95 L 420,85
+            L 405,70 L 400,50 L 405,30 Z
+          " fill="url(#landGrad)" opacity="0.9" stroke="#b8a080" stroke-width="1"/>
+
+          <!-- Spain label -->
+          <text x="450" y="65" font-size="8" fill="#7a5f3a" font-family="Lato,sans-serif" opacity="0.7" text-anchor="middle">Espanha</text>
+
+          <!-- Dashed route path: Porto Alegre (100,245) → Barcelona (460,58) -->
+          <path id="dashed-route"
+            class="route-path"
+            d="M 100,242 C 160,230 220,80 340,60 C 390,52 420,55 460,58"
+            fill="none"
+            stroke="#8b6f4e"
+            stroke-width="2.5"
+            stroke-dasharray="10 6"
+            stroke-linecap="round"
+            filter="url(#glow)"
+          />
+
+          <!-- Animated plane along route -->
+          <g id="plane-motion">
+            <animateMotion
+              dur="6s"
+              repeatCount="indefinite"
+              rotate="auto"
+              begin="indefinite"
+              id="planeAnim"
+            >
+              <mpath href="#dashed-route"/>
+            </animateMotion>
+            <text font-size="18" text-anchor="middle" dominant-baseline="middle" y="0">✈️</text>
+          </g>
+
+          <!-- Porto Alegre marker -->
+          <g class="city-dot" transform="translate(100,242)">
+            <circle r="7" fill="#8b6f4e" opacity="0.9"/>
+            <circle r="4" fill="white"/>
+            <circle r="2" fill="#8b6f4e"/>
+          </g>
+
+          <!-- Barcelona marker -->
+          <g class="city-dot" transform="translate(460,58)">
+            <circle r="7" fill="#6aafd6" opacity="0.9"/>
+            <circle r="4" fill="white"/>
+            <circle r="2" fill="#6aafd6"/>
+          </g>
+
+          <!-- Porto Alegre label -->
+          <text x="100" y="262" font-size="9" fill="#5a3e2b" font-family="Playfair Display,serif" font-weight="bold" text-anchor="middle">Porto Alegre</text>
+
+          <!-- Barcelona label -->
+          <text x="460" y="42" font-size="9" fill="#3a6a8a" font-family="Playfair Display,serif" font-weight="bold" text-anchor="middle">Barcelona</text>
+
+          <!-- Distance badge -->
+          <g transform="translate(260,155)">
+            <rect x="-45" y="-12" width="90" height="24" rx="12" fill="white" opacity="0.85"/>
+            <text font-size="8" fill="#5a3e2b" font-family="Lato,sans-serif" font-weight="700" text-anchor="middle" dominant-baseline="middle">~10.800 km</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ GALLERY ══ -->
+  <section id="gallery">
+    <div class="reveal">
+      <p class="section-label">Nossas memórias</p>
+      <h2 class="section-title">Momentos que nos trouxeram até aqui</h2>
+      <p class="section-sub">cada foto, uma razão para ir além</p>
+
+      <div class="gallery-grid" id="gallery-grid"></div>
+    </div>
+  </section>
+
+  <!-- ══ FOOTER ══ -->
+  <footer>
+    <span class="footer-heart">❤️</span>
+    <h2 class="footer-title">Gabriel & Évellin</h2>
+    <p class="footer-sub">Porto Alegre → Barcelona · 24.05.2027</p>
+    <div class="footer-divider"></div>
+    <p style="font-size:0.9rem; color:rgba(255,255,255,0.65); line-height:1.7;">
+      Com amor, de Porto Alegre para o mundo 🌍<br/>
+      Nossa aventura está apenas começando.
+    </p>
+    <div class="footer-divider"></div>
+    <p class="footer-note">2026</p>
+  </footer>
+
+  <!-- ══ LIGHTBOX ══ -->
+  <div id="lightbox" role="dialog" aria-modal="true">
+    <button id="lightbox-close" aria-label="Fechar">×</button>
+    <button id="lightbox-prev" aria-label="Anterior">‹</button>
+    <img id="lightbox-img" src="" alt="Foto do casal" />
+    <button id="lightbox-next" aria-label="Próxima">›</button>
+    <div id="lightbox-nav"></div>
+  </div>
+
+  <script>
+    /* ── Stars ── */
+    (function () {
+      const container = document.getElementById('stars-container');
+      for (let i = 0; i < 60; i++) {
+        const s = document.createElement('div');
+        s.className = 'star';
+        const size = Math.random() * 3 + 1;
+        s.style.cssText = `
+          width:${size}px; height:${size}px;
+          top:${Math.random()*100}%;
+          left:${Math.random()*100}%;
+          --dur:${(Math.random()*3+2).toFixed(1)}s;
+          --delay:-${(Math.random()*5).toFixed(1)}s;
+          opacity:${(Math.random()*0.5+0.1).toFixed(2)};
+        `;
+        container.appendChild(s);
+      }
+    })();
+
+    /* ── Countdown ── */
+    const TARGET = new Date('2027-05-24T00:00:00-03:00');
+    const els = {
+      days:  document.getElementById('cd-days'),
+      hours: document.getElementById('cd-hours'),
+      mins:  document.getElementById('cd-mins'),
+      secs:  document.getElementById('cd-secs'),
+    };
+    let prev = {};
+
+    function pad(n, len = 2) { return String(n).padStart(len, '0'); }
+
+    function animFlip(el) {
+      el.classList.add('flip');
+      setTimeout(() => el.classList.remove('flip'), 160);
+    }
+
+    function tick() {
+      const now  = new Date();
+      const diff = Math.max(0, TARGET - now);
+
+      const days  = Math.floor(diff / 86400000);
+      const hours = Math.floor((diff % 86400000) / 3600000);
+      const mins  = Math.floor((diff % 3600000)  / 60000);
+      const secs  = Math.floor((diff % 60000)    / 1000);
+
+      const vals = {
+        days:  pad(days, 3),
+        hours: pad(hours),
+        mins:  pad(mins),
+        secs:  pad(secs),
+      };
+
+      for (const key in vals) {
+        if (vals[key] !== prev[key]) {
+          if (prev[key] !== undefined) animFlip(els[key]);
+          els[key].textContent = vals[key];
+        }
+      }
+      prev = { ...vals };
+    }
+
+    tick();
+    setInterval(tick, 1000);
+
+    /* ── Reveal on scroll (Intersection Observer) ── */
+    const revealObs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('visible'); }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+    /* ── Route map animation ── */
+    const routeObs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          const path  = document.getElementById('dashed-route');
+          const plane = document.getElementById('plane-motion');
+          const anim  = document.getElementById('planeAnim');
+          path.classList.add('animated');
+          plane.classList.add('animated');
+          if (anim && anim.beginElement) {
+            setTimeout(() => anim.beginElement(), 500);
+          }
+          routeObs.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.3 });
+    const mapEl = document.querySelector('.map-wrapper');
+    if (mapEl) routeObs.observe(mapEl);
+
+    /* ── Gallery ── */
+    const photos = [
+      'WhatsApp Image 2026-06-23 at 12.32.52.jpeg',
+      'WhatsApp Image 2026-06-23 at 12.32.53.jpeg',
+      'WhatsApp Image 2026-06-23 at 12.32.53 (1).jpeg',
+      'WhatsApp Image 2026-06-23 at 12.32.54.jpeg',
+      'WhatsApp Image 2026-06-23 at 12.32.56.jpeg',
+      'WhatsApp Image 2026-06-23 at 12.32.57.jpeg',
+      'WhatsApp Image 2026-06-23 at 12.32.58.jpeg',
+      'WhatsApp Image 2026-06-23 at 12.33.00.jpeg',
+      'WhatsApp Image 2026-06-23 at 12.33.02.jpeg',
+      'WhatsApp Image 2026-06-23 at 12.33.03.jpeg',
+      'WhatsApp Image 2026-06-23 at 12.33.05.jpeg',
+    ];
+
+    const grid = document.getElementById('gallery-grid');
+    photos.forEach((src, i) => {
+      const card = document.createElement('div');
+      card.className = 'photo-card' + (i === 0 ? ' photo-featured' : '');
+      card.dataset.index = i;
+      const img = document.createElement('img');
+      img.src = src;
+      img.alt = `Memória ${i + 1}`;
+      img.loading = 'lazy';
+      card.appendChild(img);
+      card.addEventListener('click', () => openLightbox(i));
+      grid.appendChild(card);
+    });
+
+    /* ── Lightbox ── */
+    const lb      = document.getElementById('lightbox');
+    const lbImg   = document.getElementById('lightbox-img');
+    const lbNav   = document.getElementById('lightbox-nav');
+    const lbClose = document.getElementById('lightbox-close');
+    const lbPrev  = document.getElementById('lightbox-prev');
+    const lbNext  = document.getElementById('lightbox-next');
+    let lbIdx = 0;
+
+    // Build nav dots
+    photos.forEach((_, i) => {
+      const dot = document.createElement('div');
+      dot.className = 'lb-dot';
+      dot.addEventListener('click', () => goTo(i));
+      lbNav.appendChild(dot);
+    });
+
+    function goTo(i) {
+      lbIdx = (i + photos.length) % photos.length;
+      lbImg.src = photos[lbIdx];
+      lbNav.querySelectorAll('.lb-dot').forEach((d, idx) => {
+        d.classList.toggle('active', idx === lbIdx);
+      });
+    }
+
+    function openLightbox(i) {
+      goTo(i);
+      lb.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      lb.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    lbClose.addEventListener('click', closeLightbox);
+    lbPrev.addEventListener('click',  () => goTo(lbIdx - 1));
+    lbNext.addEventListener('click',  () => goTo(lbIdx + 1));
+    lb.addEventListener('click', e => { if (e.target === lb) closeLightbox(); });
+
+    // Swipe support
+    let touchStartX = 0;
+    lb.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; }, { passive: true });
+    lb.addEventListener('touchend',   e => {
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(dx) > 50) goTo(lbIdx + (dx < 0 ? 1 : -1));
+    });
+
+    // Keyboard nav
+    document.addEventListener('keydown', e => {
+      if (!lb.classList.contains('open')) return;
+      if (e.key === 'Escape')     closeLightbox();
+      if (e.key === 'ArrowLeft')  goTo(lbIdx - 1);
+      if (e.key === 'ArrowRight') goTo(lbIdx + 1);
+    });
+  </script>
+</body>
+</html>
